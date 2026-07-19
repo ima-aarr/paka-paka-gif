@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>paka-pakagif</title>
-  
+    <title>ULTIMATE NEURO-CRASH ENGINE</title>
+    <!-- GIF生成用軽量ライブラリ -->
     <script src="https://cloudflare.com"></script>
     <style>
         body { background: #000; color: #fff; font-family: monospace; text-align: center; padding: 20px; margin: 0; overflow: hidden; }
@@ -57,7 +57,7 @@
 
         function loop(timestamp) {
             requestAnimationFrame(loop);
-          
+            // 視覚野を物理的にフリーズさせる極限の24Hz（24FPS）ロック
             if (timestamp - lastTime < (1000 / 24)) return;
             lastTime = timestamp;
 
@@ -65,28 +65,28 @@
             renderUltimateStrobo(frameToggle);
         }
 
-       
+        // 余計な図形、色を完全排除。純粋な高輝度コントラスト反転のみ
         function renderUltimateStrobo(isPatternA) {
             if (!isLoaded) return;
 
-            
+            // 1. 元画像を描画
             ctx.drawImage(baseImage, 0, 0, 300, 300);
 
-            
+            // 2. ピクセルデータをダイレクトに抽出
             const imgData = ctx.getImageData(0, 0, 300, 300);
             const data = imgData.data;
 
-            
+            // 3. 【全画面・純白/漆黒の極限反転】
             for (let i = 0; i < data.length; i += 4) {
-                
+                // 画像の中間値を無視し、最も強いコントラストの白黒に2値化
                 const brightness = (data[i] * 0.299 + data[i+1] * 0.587 + data[i+2] * 0.114);
 
                 if (isPatternA) {
-                    
+                    // フレームA：画像の明るい部分を「純白」、暗い部分を「漆黒」へ
                     const v = (brightness > 110) ? 255 : 0;
                     data[i] = v; data[i+1] = v; data[i+2] = v;
                 } else {
-                    
+                    // フレームB：画像の明るい部分を「漆黒」、暗い部分を「純白」へ完全反転
                     const v = (brightness > 110) ? 0 : 255;
                     data[i] = v; data[i+1] = v; data[i+2] = v;
                 }
@@ -95,7 +95,7 @@
             ctx.putImageData(imgData, 0, 0);
         }
 
-        
+        // 最強ストロボGIFのパッキングと確実なボタン化
         makeGifBtn.addEventListener('click', () => {
             if (!isLoaded) return;
             if (makeGifBtn.classList.contains('btn-download-link')) return;
@@ -105,7 +105,7 @@
             makeGifBtn.style.opacity = '0.3';
 
             const frames = [];
-           
+            // 無駄な中間フレームなし。完全な明暗の対比のみを4コマパック
             for (let i = 0; i < 4; i++) {
                 renderUltimateStrobo(i % 2 === 0);
                 frames.push(canvas.toDataURL('image/jpeg', 1.0));
@@ -116,7 +116,7 @@
                 gifWidth: 300,
                 gifHeight: 300,
                 numFrames: 4,
-                interval: 1 / 24, 
+                interval: 1 / 24, // 24FPS固定
                 sampleInterval: 1
             }, function (obj) {
                 if (!obj.error) {
@@ -125,14 +125,14 @@
                     document.getElementById('view-panel').innerHTML = '';
                     document.getElementById('view-panel').appendChild(resultImg);
 
-                   
+                    // セキュリティを貫通して確実に保存させるための緑ボタン化
                     makeGifBtn.href = obj.image;
                     makeGifBtn.download = 'ultimate-neuro-flash.gif';
                     makeGifBtn.innerText = 'CLICK TO DOWNLOAD GIF';
                     makeGifBtn.classList.add('btn-download-link');
                     makeGifBtn.style.opacity = '1';
 
-                    
+                    // 自動ダウンロード
                     makeGifBtn.click();
 
                     statusDiv.innerHTML = 'CRITICAL CODE PACKED. DOWNLOAD READY.';
