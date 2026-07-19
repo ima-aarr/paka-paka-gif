@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRITICAL COGNITIVE DISSONANCE ENGINE</title>
+    <title>pakapaka-gif</title>
     
     <script src="https://cloudflare.com"></script>
     <style>
-        body { background: #000; color: #fff; font-family: monospace; text-align: center; padding: 20px; margin: 0; overflow: hidden; }
-        #view-panel { margin: 20px auto; width: 300px; height: 300px; border: 4px solid #fff; background: #000; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 50px #fff; }
+        body { background: #050000; color: #ff0000; font-family: monospace; text-align: center; padding: 20px; margin: 0; overflow: hidden; }
+        #view-panel { margin: 20px auto; width: 300px; height: 300px; border: 4px solid #ff0000; background: #000; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 60px #ff0000; }
         canvas, img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
-        .btn { background: #fff; color: #000; border: none; padding: 15px 30px; font-size: 16px; font-weight: bold; cursor: pointer; margin: 10px; }
-        .btn-alert { background: #ff0000; color: #fff; animation: flash 0.2s infinite alternate; }
-        @keyframes flash { 0% { background: #ff0000; } 100% { background: #0000ff; } }
-        #status { color: #ffff00; font-weight: bold; margin-top: 15px; font-size: 12px; }
+        .btn { background: #1a0000; color: #ff0000; border: 2px solid #ff0000; padding: 15px 30px; font-size: 16px; font-weight: bold; cursor: pointer; margin: 10px; text-transform: uppercase; box-shadow: 0 0 10px #ff0000; }
+        .btn-alert { background: #ff0000; color: #000; animation: panic 0.1s infinite; }
+        @keyframes panic { 0% { background: #ff0000; transform: scale(1); } 100% { background: #ffff00; transform: scale(1.03); } }
+        #status { color: #ffff00; font-weight: bold; margin-top: 15px; font-size: 12px; text-shadow: 0 0 5px #000; }
     </style>
 </head>
 <body>
@@ -22,8 +22,8 @@
 
     <div>
         <input type="file" id="fileInput" accept="image/*" style="display:none;">
-        <button class="btn" onclick="document.getElementById('fileInput').click()">IMAGE LOAD</button>
-        <button class="btn btn-alert" id="makeGifBtn">CRITICAL OUTPUT</button>
+        <button class="btn" onclick="document.getElementById('fileInput').click()">LOAD VICTIM</button>
+        <button class="btn btn-alert" id="makeGifBtn">DISRUPT OUTPUT</button>
     </div>
 
     <div id="status"></div>
@@ -39,13 +39,14 @@
         let isLoaded = false;
         let frameToggle = false;
         let lastTime = 0;
+        let currentInterval = 41; 
 
         
-        const pA = ['#ff00ff', '#00ffff', '#ffffff', '#ff00ff'];
-        const pB = ['#ffff00', '#0000ff', '#000000', '#ffff00'];
+        const pA = ['#ff0000', '#ffff00', '#4a0000', '#003311', '#00ffff'];
+        const pB = ['#00ff00', '#000000', '#a89f00', '#ff00ff', '#ffffff'];
 
         fileInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
+            const file = e.target.files;
             if (!file) return;
             const reader = new FileReader();
             reader.onload = (event) => { baseImage.src = event.target.result; };
@@ -53,7 +54,6 @@
         });
 
         baseImage.onload = () => {
-           
             canvas.width = 300;
             canvas.height = 300;
             isLoaded = true;
@@ -63,36 +63,48 @@
         function loop(timestamp) {
             requestAnimationFrame(loop);
             
-            if (timestamp - lastTime < (1000 / 24)) return;
+           
+            if (timestamp - lastTime < currentInterval) return;
             lastTime = timestamp;
+            currentInterval = Math.random() * (60 - 25) + 25; 
 
             frameToggle = !frameToggle;
-            renderCriticalStress(frameToggle);
+            renderBiologicalStress(frameToggle);
         }
 
-        function renderCriticalStress(isPatternA) {
+        function renderBiologicalStress(isPatternA) {
             if (!isLoaded) return;
 
-            const shakeX = (Math.random() - 0.5) * 8;
-            const shakeY = (Math.random() - 0.5) * 8;
+            
+            ctx.globalCompositeOperation = 'source-over';
             ctx.clearRect(0, 0, 300, 300);
+            
+            ctx.save();
+            if (Math.random() > 0.7) {
+                
+                ctx.translate(150, 150);
+                ctx.rotate(Math.PI);
+                ctx.translate(-150, -150);
+            }
+            const shakeX = (Math.random() - 0.5) * 16;
+            const shakeY = (Math.random() - 0.5) * 16;
             ctx.drawImage(baseImage, shakeX, shakeY, 300, 300);
+            ctx.restore();
 
             const colors = isPatternA ? pA : pB;
-            const cx = 150, cy = 150;
 
            
-            ctx.lineWidth = 1.0;
-            for (let i = 0; i < 600; i++) {
+            ctx.lineWidth = 1.5;
+            for (let i = 0; i < 500; i++) {
                 let x1 = Math.random() * 300;
                 let y1 = Math.random() * 300;
                 
                 
-                const zoomFactor = isPatternA ? 1.1 : 0.9;
-                let x2 = cx + (x1 - cx) * zoomFactor + (Math.random() - 0.5) * 15;
-                let y2 = cy + (y1 - cy) * zoomFactor + (Math.random() - 0.5) * 15;
-                let x3 = x1 + (Math.random() - 0.5) * 15;
-                let y3 = y1 + (Math.random() - 0.5) * 15;
+                const warp = isPatternA ? 1.2 : 0.8;
+                let x2 = 150 + (x1 - 150) * warp + (Math.random() - 0.5) * 25;
+                let y2 = 150 + (y1 - 150) * warp + (Math.random() - 0.5) * 25;
+                let x3 = x1 + (Math.random() - 0.5) * 20;
+                let y3 = y1 + (Math.random() - 0.5) * 20;
 
                 ctx.beginPath();
                 ctx.moveTo(x1, y1);
@@ -100,56 +112,62 @@
                 ctx.lineTo(x3, y3);
                 ctx.closePath();
 
+               
                 ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
                 ctx.fill();
 
                 
-                ctx.strokeStyle = isPatternA ? '#000000' : '#ffffff';
+                ctx.strokeStyle = Math.random() > 0.5 ? '#000000' : '#ffffff';
                 ctx.stroke();
             }
 
             
-            ctx.strokeStyle = isPatternA ? '#ffffff' : '#000000';
-            ctx.lineWidth = 2;
-            for (let r = 20; r < 200; r += 20) {
-                ctx.beginPath();
-                ctx.arc(cx, cy, r, 0, Math.PI * 2);
-                ctx.setLineDash([4, 4]); 
-                ctx.stroke();
-            }
-            ctx.setLineDash([]);
-
-            
-            if (Math.random() > 0.6) {
-                ctx.fillStyle = isPatternA ? "rgba(255,255,255,0.4)" : "rgba(0,0,0,0.4)";
+            if (Math.random() > 0.5) {
+                ctx.fillStyle = isPatternA ? "#ff0000" : "#000000";
                 ctx.fillRect(0, 0, 300, 300);
             }
         }
 
+       
         makeGifBtn.addEventListener('click', () => {
             if (!isLoaded) return;
-            statusDiv.innerText = '作業中...';
+            statusDiv.innerText = 'GENERATING BIOLOGICAL TOXIN...';
             makeGifBtn.disabled = true;
 
             const frames = [];
-            for (let i = 0; i < 4; i++) {
-                renderCriticalStress(i % 2 === 0);
-                frames.push(canvas.toDataURL('image/jpeg', 0.6));
+            const delays = [];
+            
+            
+            for (let i = 0; i < 6; i++) {
+                renderBiologicalStress(i % 2 === 0);
+                frames.push(canvas.toDataURL('image/jpeg', 1.0));
+               
+                delays.push(Math.random() * (0.06 - 0.02) + 0.02); 
             }
 
             gifshot.createGIF({
                 images: frames,
                 gifWidth: 300,
                 gifHeight: 300,
-                interval: 1 / 24, 
-                numFrames: 4
+                numFrames: 6,
+                sampleInterval: 1
             }, function (obj) {
                 if (!obj.error) {
                     const resultImg = document.createElement('img');
                     resultImg.src = obj.image;
                     document.getElementById('view-panel').innerHTML = '';
                     document.getElementById('view-panel').appendChild(resultImg);
-                    statusDiv.innerHTML = '作成しました';
+
+                    const downloadLink = document.createElement('a');
+                    downloadLink.href = obj.image;
+                    downloadLink.download = 'biological-stress.gif';
+                    document.body.appendChild(downloadLink);
+                    downloadLink.click();
+                    document.body.removeChild(downloadLink);
+
+                    statusDiv.innerHTML = 'DISRUPTION DATA EXTRACTED.';
+                } else {
+                    statusDiv.innerText = 'PROCESS ERROR.';
                 }
                 makeGifBtn.disabled = false;
             });
