@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRITICAL COGNITIVE DISSONANCE ENGINE</title>
+    
+    <script src="https://cloudflare.com"></script>
+    <style>
+        body { background: #000; color: #fff; font-family: monospace; text-align: center; padding: 20px; margin: 0; overflow: hidden; }
+        #view-panel { margin: 20px auto; width: 300px; height: 300px; border: 4px solid #fff; background: #000; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 50px #fff; }
+        canvas, img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+        .btn { background: #fff; color: #000; border: none; padding: 15px 30px; font-size: 16px; font-weight: bold; cursor: pointer; margin: 10px; }
+        .btn-alert { background: #ff0000; color: #fff; animation: flash 0.2s infinite alternate; }
+        @keyframes flash { 0% { background: #ff0000; } 100% { background: #0000ff; } }
+        #status { color: #ffff00; font-weight: bold; margin-top: 15px; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+    <div id="view-panel"><canvas id="mainCanvas"></canvas></div>
+
+    <div>
+        <input type="file" id="fileInput" accept="image/*" style="display:none;">
+        <button class="btn" onclick="document.getElementById('fileInput').click()">IMAGE LOAD</button>
+        <button class="btn btn-alert" id="makeGifBtn">CRITICAL OUTPUT</button>
+    </div>
+
+    <div id="status"></div>
+
+    <script>
+        const canvas = document.getElementById('mainCanvas');
+        const ctx = canvas.getContext('2d');
+        const fileInput = document.getElementById('fileInput');
+        const makeGifBtn = document.getElementById('makeGifBtn');
+        const statusDiv = document.getElementById('status');
+
+        let baseImage = new Image();
+        let isLoaded = false;
+        let frameToggle = false;
+        let lastTime = 0;
+
+        
+        const pA = ['#ff00ff', '#00ffff', '#ffffff', '#ff00ff'];
+        const pB = ['#ffff00', '#0000ff', '#000000', '#ffff00'];
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (event) => { baseImage.src = event.target.result; };
+            reader.readAsDataURL(file);
+        });
+
+        baseImage.onload = () => {
+           
+            canvas.width = 300;
+            canvas.height = 300;
+            isLoaded = true;
+            loop(0);
+        };
+
+        function loop(timestamp) {
+            requestAnimationFrame(loop);
+            
+            if (timestamp - lastTime < (1000 / 24)) return;
+            lastTime = timestamp;
+
+            frameToggle = !frameToggle;
+            renderCriticalStress(frameToggle);
+        }
+
+        function renderCriticalStress(isPatternA) {
+            if (!isLoaded) return;
+
+            const shakeX = (Math.random() - 0.5) * 8;
+            const shakeY = (Math.random() - 0.5) * 8;
+            ctx.clearRect(0, 0, 300, 300);
+            ctx.drawImage(baseImage, shakeX, shakeY, 300, 300);
+
+            const colors = isPatternA ? pA : pB;
+            const cx = 150, cy = 150;
+
+           
+            ctx.lineWidth = 1.0;
+            for (let i = 0; i < 600; i++) {
+                let x1 = Math.random() * 300;
+                let y1 = Math.random() * 300;
+                
+                
+                const zoomFactor = isPatternA ? 1.1 : 0.9;
+                let x2 = cx + (x1 - cx) * zoomFactor + (Math.random() - 0.5) * 15;
+                let y2 = cy + (y1 - cy) * zoomFactor + (Math.random() - 0.5) * 15;
+                let x3 = x1 + (Math.random() - 0.5) * 15;
+                let y3 = y1 + (Math.random() - 0.5) * 15;
+
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.lineTo(x3, y3);
+                ctx.closePath();
+
+                ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+                ctx.fill();
+
+                
+                ctx.strokeStyle = isPatternA ? '#000000' : '#ffffff';
+                ctx.stroke();
+            }
+
+            
+            ctx.strokeStyle = isPatternA ? '#ffffff' : '#000000';
+            ctx.lineWidth = 2;
+            for (let r = 20; r < 200; r += 20) {
+                ctx.beginPath();
+                ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                ctx.setLineDash([4, 4]); 
+                ctx.stroke();
+            }
+            ctx.setLineDash([]);
+
+            
+            if (Math.random() > 0.6) {
+                ctx.fillStyle = isPatternA ? "rgba(255,255,255,0.4)" : "rgba(0,0,0,0.4)";
+                ctx.fillRect(0, 0, 300, 300);
+            }
+        }
+
+        makeGifBtn.addEventListener('click', () => {
+            if (!isLoaded) return;
+            statusDiv.innerText = '作業中...';
+            makeGifBtn.disabled = true;
+
+            const frames = [];
+            for (let i = 0; i < 4; i++) {
+                renderCriticalStress(i % 2 === 0);
+                frames.push(canvas.toDataURL('image/jpeg', 0.6));
+            }
+
+            gifshot.createGIF({
+                images: frames,
+                gifWidth: 300,
+                gifHeight: 300,
+                interval: 1 / 24, 
+                numFrames: 4
+            }, function (obj) {
+                if (!obj.error) {
+                    const resultImg = document.createElement('img');
+                    resultImg.src = obj.image;
+                    document.getElementById('view-panel').innerHTML = '';
+                    document.getElementById('view-panel').appendChild(resultImg);
+                    statusDiv.innerHTML = '作成しました';
+                }
+                makeGifBtn.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>
